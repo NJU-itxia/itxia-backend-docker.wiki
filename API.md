@@ -70,10 +70,9 @@ response = {"code": 0, "message": "没有此用户"}
 ```   
   
 ##用户提交表单
-流程：前端将用户填好的表单信息传递给后端，并携带 token 信息；这里如果用户上传了图片，前端还必须先调用`/get-multi-qiniu-token`获得图片在七牛云上的url，然后交给后端存储时只是提交 url；
+流程：前端将用户填好的表单信息传递给后端，并携带 token 信息；这里如果用户上传了图片，前端还必须先调用`/get-multi-qiniu-token`获得图片在七牛云上的 api 的 token，然后利用此 token 将图片上传给七牛云，七牛云会返回图片的存储的url，然后将此 url 和订单其他消息一起传给后端；
 
-### POST /client/login
-POST /client/forms/post
+### POST /client/forms/post
 ```
 body = {"campus": campus, 
         "machine_model": machine_model, 
@@ -85,7 +84,7 @@ headers = {"content-type": "application/json", "token": "***********"}
 response = {'code': 0, 'message': '提交不成功'}
            {'code': 1, 'message': '提交成功'}
 ```
-POST /get-multi-qiniu-token
+####POST /get-multi-qiniu-token
 ```
-
+body = {'count': 1} // 我要上传一张图片，所以需要后端给我一个七牛云 token
 ``` 
